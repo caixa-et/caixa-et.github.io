@@ -69,10 +69,9 @@ a{color:inherit;text-decoration:none}
 /* ============ NAV ============ */
 .nav{height:71px;background:#fff;display:flex;align-items:center;padding:0 80px;gap:32px}
 /* placeholder del logo: el real es un vector del DS, aquí va marcado como pendiente */
-.nav .logo{width:112px;height:28px;border-radius:4px;background:rgba(0,60,70,.10);
-  border:1px dashed rgba(0,60,70,.35);display:grid;place-items:center;
-  font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.08em;
-  text-transform:uppercase;color:rgba(0,60,70,.65)}
+.nav .logo{height:28px;display:flex;align-items:center;font-family:var(--hl);
+  font-weight:600;font-size:19px;color:var(--verdinegro);white-space:nowrap;text-transform:none;letter-spacing:0}
+.nav .logo b{font-weight:400}
 .nav nav{display:flex;gap:28px;margin-left:auto}
 .nav nav a{font-family:var(--hl);font-weight:500;font-size:14px;color:var(--verdinegro);white-space:nowrap}
 .nav .sesion{font-family:var(--hl);font-weight:600;font-size:16px;color:var(--verdinegro);white-space:nowrap}
@@ -811,10 +810,10 @@ body.movil .mc-cuerpo{padding:20px}
 /* Segmentado de TIN y plazo (CROSS_Filters Selector): 30 de alto, texto 12,
    relleno #fafaf9, borde #333333 y, seleccionado, verdinegro con texto blanco.
    Mismo tratamiento en la ficha y en el panel de filtros del catálogo. */
-.mp-card .pills span,
+.mp-ctrls .pills span,
 #panel-cuota .sub .pills span{height:30px;font-size:12px;
   background:#fafaf9;border-color:#333333;color:#000}
-.mp-card .pills input:checked+span,
+.mp-ctrls .pills input:checked+span,
 #panel-cuota .sub .pills input:checked+span{background:var(--verdinegro);border-color:#333333;color:#fff}
 .mp-btn{width:100%;height:52px;border-radius:100px;background:#fff;border:2px solid var(--verdinegro);
   color:var(--verdinegro);display:flex;align-items:center;justify-content:center;gap:12px;
@@ -883,7 +882,7 @@ body.movil .btn-contactar{width:100%;flex:1 1 auto}
 body.movil .supuestos{width:auto;height:auto}
 
 /* ===== ajustes pedidos sobre la referencia de Figma =====
-.mp .mp-tags{margin:20px 0 4px}                 /* los tags van bajo el aviso legal */
+.pdp .tarjeta > .mp-tags{margin:0 0 16px}  /* los tags abren el bloque de descripción */
 /* título a la izquierda e iconos a la derecha, en la misma fila (modulo-precio) */
 .mp-cabecera{display:flex;align-items:flex-start;gap:24px}
 .mp-cabecera .mp-titulo{flex:1 1 auto;min-width:0}
@@ -891,6 +890,64 @@ body.movil .supuestos{width:auto;height:auto}
 body.movil .mp-cabecera{gap:12px}
 body.movil .mp-cabecera .mp-acc{margin-top:0}
 body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvil, 16 en escritorio */
+
+/* --- tratamiento de las fotos de muestra (sin imagen real) --- */
+.card .foto{background:linear-gradient(135deg,#dfe6e6 0%,#c7d3d4 100%)!important}
+.card:nth-child(3n+2) .foto{background:linear-gradient(135deg,#e6e2dc 0%,#cfc8bf 100%)!important}
+.card:nth-child(3n+3) .foto{background:linear-gradient(135deg,#dde4ea 0%,#c3ced8 100%)!important}
+.card .foto::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(120% 90% at 20% 15%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.gal-cuerpo .foto,.gal-fila .foto,.mp-gal .foto{background:linear-gradient(135deg,#dfe6e6 0%,#c7d3d4 100%)!important}
+
+/* ===== ficha · módulo de resumen y cuota (Figma 15670:48903 / 15670:48902) ===== */
+.pdp .tarjeta.mp{padding:24px;gap:24px;border-radius:24px}
+.mp-resumen{display:flex;flex-direction:column;gap:16px}
+.mp-cabecera{display:flex;align-items:flex-start;gap:16px}
+.mp-tit-loc{flex:1;min-width:0;display:flex;flex-direction:column}
+.mp-acc button{width:42px;height:42px;border-radius:110px}
+.mp-acc svg{width:20px;height:18px}
+.mp-precio{display:flex;align-items:center;gap:12px}
+.mp .mp-cifra{font-size:36px;line-height:43px;margin:0}
+.mp-baja{display:inline-flex;align-items:center;gap:4px;height:32px;padding:8px 12px;border-radius:16px;
+  background:#EBF5EF;font-family:var(--body);font-weight:500;font-size:14px;line-height:16px;color:#03873C}
+.mp-baja svg{width:16px;height:16px;flex:none}
+#pdp-fin{display:flex;flex-direction:column;gap:20px}
+.mp-cuota-mod{display:flex;flex-direction:column;gap:16px}
+.mp-h{font-family:var(--hl);font-weight:600;font-size:24px;line-height:29px;color:var(--verdinegro);margin:0}
+.mp-instr{font-family:var(--body);font-weight:400;font-size:14px;line-height:20px;color:var(--tinta);margin:0}
+.mp-ajuste{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.mp-ctrls .ctrl{flex:0 0 167px;width:167px}
+.mp-cuota-box{display:flex;align-items:center;gap:20px;background:#F6F5F3;border-radius:12px;padding:12px 16px}
+.mp-cuota-cifra{font-family:var(--hl);font-weight:600;font-size:32px;line-height:38px;
+  color:var(--verdinegro);margin:0;white-space:nowrap}
+.mp-detalle{font-family:var(--hl);font-weight:600;font-size:12px;line-height:14px;color:var(--gris-33);
+  text-decoration:underline;cursor:pointer;white-space:nowrap;padding:8px 0;background:none;border:0}
+.mp-accion{display:flex;align-items:center;gap:18px;background:#F2F3FF;border-radius:24px;padding:24px}
+.mp-accion-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mp-accion-txt .t{font-family:var(--hl);font-weight:600;font-size:18px;line-height:22px;color:var(--verdinegro);margin:0}
+.mp-accion-txt .s{font-family:var(--body);font-weight:400;font-size:14px;line-height:18px;color:var(--tinta);margin:0}
+.mp-accion .mp-btn{width:278px;flex:none}
+body.movil .pdp .tarjeta.mp{gap:24px}
+body.movil .mp-cabecera{gap:12px}
+body.movil .mp .mp-cifra{font-size:26px;line-height:31px}
+body.movil .mp-acc button{width:36px;height:36px}
+body.movil .mp-ajuste{flex-direction:column;align-items:stretch;gap:16px}
+body.movil .mp-ctrls{gap:12px}
+body.movil .mp-ctrls .ctrl{flex:1 1 0;width:auto}
+body.movil .mp-cuota-box{justify-content:space-between}
+body.movil .mp-accion{flex-direction:column;align-items:stretch;gap:18px}
+body.movil .mp-accion .mp-btn{width:100%;font-size:14px}
+@media (max-width:980px){
+  .mp-ajuste{flex-direction:column;align-items:stretch}
+  .mp-accion{flex-direction:column;align-items:stretch}
+  .mp-accion .mp-btn{width:100%}
+}
+
+.mp-cuota-mod .mp-disc{color:#666666}
+.galeria .gal-main,.galeria .gal-lado{background:linear-gradient(135deg,#dfe6e6 0%,#c7d3d4 100%)!important;position:relative}
+.galeria .gal-lado:nth-child(2){background:linear-gradient(135deg,#e6e2dc 0%,#cfc8bf 100%)!important}
+.galeria .gal-main::before,.galeria .gal-lado::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(120% 90% at 20% 15%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -930,7 +987,7 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
 <div class="marco" id="vista-plp">
 
   <header class="nav">
-    <span class="logo" aria-label="Logotipo Casa (placeholder)">logo</span>
+    <span class="logo" aria-label="Facilitea Casa">Facilitea<b>Casa</b></span>
     <nav aria-label="Principal">
       <a href="#">Simulador de hipoteca</a><a href="#">Valora tu inmueble</a>
       <a href="#">Equipa tu hogar</a><a href="#">Únete como inmobiliaria</a>
@@ -1096,9 +1153,9 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
             <div class="sub">
               <span class="et">TIN</span>
               <div class="pills" role="radiogroup" aria-label="Tipo de interés">
-                <label><input type="radio" name="tin-plp" value="2.35"><span>2,35%</span></label>
-                <label><input type="radio" name="tin-plp" value="2.85" checked><span>2,85%</span></label>
-                <label><input type="radio" name="tin-plp" value="3.35"><span>3,35%</span></label>
+                <label><input type="radio" name="tin-plp" value="2.45"><span>2,45%</span></label>
+                <label><input type="radio" name="tin-plp" value="2.8" checked><span>2,80%</span></label>
+                <label><input type="radio" name="tin-plp" value="3.3"><span>3,30%</span></label>
               </div>
             </div>
 
@@ -1305,7 +1362,7 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
 <div class="marco pdp" id="vista-pdp" hidden>
 
   <header class="nav">
-    <span class="logo" aria-label="Logotipo Casa (placeholder)">logo</span>
+    <span class="logo" aria-label="Facilitea Casa">Facilitea<b>Casa</b></span>
     <nav aria-label="Principal">
       <a href="#">Simulador de hipoteca</a><a href="#">Valora tu inmueble</a>
       <a href="#">Equipa tu hogar</a><a href="#">Únete como inmobiliaria</a>
@@ -1333,29 +1390,35 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
       <section class="tarjeta mp">
 
         <div class="mp-resumen">
-        <div class="mp-cabecera">
-          <h1 class="mp-titulo" id="pdp-titulo" tabindex="-1">Venta Piso en Gràcia, Barcelona</h1>
-          <div class="mp-acc">
-            <button type="button" aria-label="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5 20.5 11 13 17.5V13.5C7.5 13.5 4.5 15.5 3 19c.5-6 3.5-9.5 10-9.5Z"/></svg></button>
-            <button type="button" class="fav" aria-pressed="false" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.62 20.81c-.34.12-.9.12-1.24 0C8.48 19.82 2 15.69 2 8.69 2 5.6 4.49 3.1 7.56 3.1c1.82 0 3.43.88 4.44 2.24a5.53 5.53 0 0 1 4.44-2.24C19.51 3.1 22 5.6 22 8.69c0 7-6.48 11.13-9.38 12.12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="mp-cabecera">
+            <div class="mp-tit-loc">
+              <h1 class="mp-titulo" id="pdp-titulo" tabindex="-1">Venta Piso en Gràcia, Barcelona</h1>
+              <div class="mp-loc">
+                <h2>Gràcia, Barcelona</h2>
+                <button type="button">Mostrar en mapa</button>
+              </div>
+            </div>
+            <div class="mp-acc">
+              <button type="button" class="fav" aria-pressed="false" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.62 20.81c-.34.12-.9.12-1.24 0C8.48 19.82 2 15.69 2 8.69 2 5.6 4.49 3.1 7.56 3.1c1.82 0 3.43.88 4.44 2.24a5.53 5.53 0 0 1 4.44-2.24C19.51 3.1 22 5.6 22 8.69c0 7-6.48 11.13-9.38 12.12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" aria-label="Compartir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5 20.5 11 13 17.5V13.5C7.5 13.5 4.5 15.5 3 19c.5-6 3.5-9.5 10-9.5Z"/></svg></button>
+            </div>
+          </div>
+
+          <div class="mp-precio">
+            <p class="mp-cifra" id="pdp-precio">600.000 €</p>
+            <span class="mp-baja"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#359F63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 8 10.5l5-5"/></svg>15.000 €</span>
           </div>
         </div>
 
-        <div class="mp-fila" id="pdp-fin">
-          <div class="mp-col">
-            <p class="mp-et">Precio de venta</p>
-            <p class="mp-cifra" id="pdp-precio">600.000 €</p>
-            <div class="mp-cuota">
-              <span class="mp-et">Cuota estimada</span>
-              <span class="mp-chip"><span id="pdp-cuota">2.239</span> €/mes</span>
-            </div>
-            <p class="mp-sup">Financiación 80% del precio del inmueble. <span id="pdp-entrada" hidden></span></p>
-            <button class="mp-link" data-modal aria-haspopup="dialog">Detalle del cálculo de la cuota</button>
-          </div>
+        <div class="mp-div"></div>
 
-          <div class="mp-card">
-            <div class="mp-cab">
-              <h3>Ajusta tu cuota</h3>
+        <div id="pdp-fin">
+          <div class="mp-cuota-mod">
+            <h2 class="mp-h">Cuota mensual</h2>
+            <p class="mp-instr">Puedes modificar libremente el tipo de interés y el plazo para simular el coste
+              aproximado de financiar el inmueble.</p>
+
+            <div class="mp-ajuste">
               <div class="mp-ctrls">
                 <div class="ctrl">
                   <span class="et">Tipo de interés (TIN)
@@ -1369,9 +1432,9 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
                     </span>
                   </span>
                   <div class="pills" role="radiogroup" aria-label="Tipo de interés (TIN)">
-                    <label><input type="radio" name="tin-pdp" value="2.35"><span>2,35%</span></label>
-                    <label><input type="radio" name="tin-pdp" value="2.85" checked><span>2,85%</span></label>
-                    <label><input type="radio" name="tin-pdp" value="3.35"><span>3,35%</span></label>
+                    <label><input type="radio" name="tin-pdp" value="2.45"><span>2,45%</span></label>
+                    <label><input type="radio" name="tin-pdp" value="2.8" checked><span>2,80%</span></label>
+                    <label><input type="radio" name="tin-pdp" value="3.3"><span>3,30%</span></label>
                   </div>
                 </div>
                 <div class="ctrl">
@@ -1392,30 +1455,35 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
                   </div>
                 </div>
               </div>
+
+              <div class="mp-cuota-box">
+                <p class="mp-cuota-cifra"><span id="pdp-cuota">2.227</span> €/mes</p>
+                <button type="button" class="mp-detalle" data-modal aria-haspopup="dialog">Detalle de la cuota</button>
+              </div>
             </div>
-            <a class="mp-btn" data-sim href="#" target="_blank" rel="noopener noreferrer" aria-label="Simula tu hipoteca con CaixaBank (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" style="flex:none"><path d="M15 1.5c.9 3 1.1 5.6.6 7.9l6.4-3.3c-1.6 2.7-3.5 4.6-5.6 5.9l6.1 1.7c-3 .6-5.6.5-7.8-.2l2.6 5.9c-2.2-1.9-3.7-4-4.6-6.3l-2.1 6.2c-.5-3-.4-5.5.3-7.7L5.6 15c1.5-2.6 3.3-4.5 5.3-5.8L4.6 7.4c3-.5 5.6-.3 7.7.6L10 2.4c2.1 1.9 3.6 3.9 4.4 6.1Z" fill="#009ad8"/><circle cx="9" cy="17.6" r="1.9" fill="#e65a2b"/><circle cx="11.4" cy="21.3" r="1.3" fill="#f4c00e"/></svg>Simula tu hipoteca con CaixaBank</a>
+
+            <p class="mp-disc">Esta cuota es solo una estimación orientativa que tú mismo configuras y no constituye
+              una oferta de préstamo. <span id="pdp-entrada" hidden></span></p>
+          </div>
+
+          <div class="mp-accion">
+            <div class="mp-accion-txt">
+              <p class="t">Da el siguiente paso con CaixaBank</p>
+              <p class="s">Descubre cómo podría ser tu hipoteca a medida.</p>
+            </div>
+            <a class="mp-btn" data-sim href="#" target="_blank" rel="noopener noreferrer"
+               aria-label="Simula tu hipoteca con CaixaBank (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" style="flex:none"><path d="M15 1.5c.9 3 1.1 5.6.6 7.9l6.4-3.3c-1.6 2.7-3.5 4.6-5.6 5.9l6.1 1.7c-3 .6-5.6.5-7.8-.2l2.6 5.9c-2.2-1.9-3.7-4-4.6-6.3l-2.1 6.2c-.5-3-.4-5.5.3-7.7L5.6 15c1.5-2.6 3.3-4.5 5.3-5.8L4.6 7.4c3-.5 5.6-.3 7.7.6L10 2.4c2.1 1.9 3.6 3.9 4.4 6.1Z" fill="#009ad8"/><circle cx="9" cy="17.6" r="1.9" fill="#e65a2b"/><circle cx="11.4" cy="21.3" r="1.3" fill="#f4c00e"/></svg>Simula tu hipoteca</a>
           </div>
         </div>
-        </div>
 
-        <p class="mp-disc">Esta cuota es solo una estimación orientativa que tú mismo configuras y no constituye
-          una oferta de préstamo. Puedes modificar libremente el tipo de interés y el plazo para hacer tus propias
-          simulaciones y poder hacerte una idea aproximada de lo que supondría financiar la compra de este inmueble.</p>
+      </section>
 
-        <div class="mp-div"></div>
-
+      <section class="tarjeta">
         <ul class="mp-tags">
           <li class="mp-tag">2 hab.</li><li class="mp-tag">2 baños</li><li class="mp-tag">71 m²</li>
           <li class="mp-tag">Planta 4ª</li><li class="mp-tag">Ascensor</li><li class="mp-tag">Garaje</li>
         </ul>
 
-        <div class="mp-loc">
-          <h2>Gràcia, Barcelona</h2>
-          <button type="button">Mostrar en mapa</button>
-        </div>
-      </section>
-
-      <section class="tarjeta">
         <p class="lista">Esta bonita vivienda familiar está situada en una tranquila calle semi peatonal de la Gràcia
           más tradicional, en una zona eminentemente de barrio, conocida por su propio estilo y calidez vecinal. Esta
           propiedad se ha reformado recientemente, y gracias al exquisito gusto de su propietaria el resultado ha sido
@@ -1599,7 +1667,7 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
 
     <div class="m-head">
       <div class="fila">
-        <h2 id="m-titulo">Así se calcula tu cuota</h2>
+        <h2 id="m-titulo">Así se calcula la cuota</h2>
         <button class="cerrar" id="m-cerrar" aria-label="Cerrar">✕</button>
       </div>
     </div>
@@ -1607,10 +1675,10 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
 
     <div class="m-bloque">
       <div>
-        <span class="et">Tu cuota mensual estimada</span>
+        <span class="et">Cuota mensual</span>
         <p class="cifra" id="m-cuota">2.239 €<span class="mes">/mes</span></p>
         <div class="m-ctx">
-          <span id="m-contexto">durante 25 años, con un TIN del 2,85 %</span>
+          <span id="m-contexto">durante 25 años, con un TIN del 2,80 %</span>
           <span class="tip-wrap">
             <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-tin"
                     aria-label="Más información sobre el TIN"><i aria-hidden="true">i</i></button>
@@ -1934,7 +2002,7 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
 <script>
 (function(){
   /* ============ estado compartido PLP ↔ PDP ============ */
-  var S = { modo:'cuota', tin:2.85, plazo:25,
+  var S = { modo:'cuota', tin:2.8, plazo:25,
             min:null, max:null,        /* rango de CUOTA (€/mes) */
             pmin:null, pmax:null,      /* rango de PRECIO total (€) */
             inmueble:0 };
@@ -2075,13 +2143,11 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
             '<span class="logo" aria-hidden="true">Hogarcerca</span></div>' +
           (x.fin ?
           '<div class="mod-cuota"><div class="fila-cuota">' +
-            '<span class="et">Cuota estimada</span>' +
+            '<span class="et">Cuota</span>' +
             '<button type="button" class="ico-card" data-modal data-card="' + x.k + '" ' +
                     'aria-label="Ver cómo se calcula esta cuota"><i aria-hidden="true">!</i></button>' +
             '<span class="chip">' + eur(x.c) + ' €/mes</span></div>' +
-            '<p class="supuestos">TIN ' + tinTxt() + ' · ' + S.plazo + ' años · Importe de financiación: ' +
-              eur(x.p*LTV) + '€' +
-              '<br><span class="gris">Puedes modificar el TIN y el plazo en el panel de filtros.</span></p>' +
+            '<p class="supuestos">Calculada según tu configuración: TIN ' + tinTxt() + ' · ' + S.plazo + ' años</p>' +
             '<a class="enlace-sim" href="' + urlSimulador(x) + '" target="_blank" rel="noopener noreferrer" ' +
               'aria-label="Simula tu hipoteca con CaixaBank (se abre en una pestaña nueva)">' +
               'Simula tu hipoteca con CaixaBank →</a></div>'
@@ -2412,7 +2478,7 @@ body.movil .mp-btn{font-size:12px}              /* CTA de CaixaBank: 12 en móvi
   }
 
   /* ============ MODAL · Así cambia tu cuota (9 combinaciones) ============ */
-  var TINS = [2.35, 2.85, 3.35], PLAZOS = [20, 25, 30];
+  var TINS = [2.45, 2.8, 3.3], PLAZOS = [20, 25, 30];
   var ovC = document.getElementById('overlay-combis');
   var mdC = document.getElementById('modal-combis');
   var cuerpoC = document.getElementById('mc-cuerpo');
